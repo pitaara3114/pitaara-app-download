@@ -7,7 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for h in mk3jhp-tt.myshopify.com thepitaara.com; do
-            echo "== $h"
-            curl -s -i -X POST "https://$h/api/2026-10/graphql.json" -H 'Content-Type: application/json' -d '{"query":"{ shop { name } products(first:1){nodes{title}} }"}' | head -c 1500; echo
-          done
+          q() { echo "== $1"; curl -s -X POST "https://mk3jhp-tt.myshopify.com/api/2026-10/graphql.json" -H 'Content-Type: application/json' -d "$1" | head -c 600; echo; }
+          q '{"query":"{ products(first:1){nodes{title}} }"}'
+          q '{"query":"{ collection(handle:\"everyday-western\"){ title products(first:1){nodes{title}} } }"}'
+          q '{"query":"{ page(handle:\"our-story\"){ title } }"}'
+          echo "== 2026-01"; curl -s -X POST "https://mk3jhp-tt.myshopify.com/api/2026-01/graphql.json" -H 'Content-Type: application/json' -d '{"query":"{ products(first:1){nodes{title}} }"}' | head -c 400; echo
