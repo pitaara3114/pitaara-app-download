@@ -1,0 +1,20 @@
+name: Publish app download
+on:
+  push:
+    paths: ['parts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the app file and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(cat parts/BUILD)
+          cat parts/Pitaara.apk.part* > Pitaara.apk
+          ls -la Pitaara.apk
+          gh release create "app-$N" Pitaara.apk --title "Pitaara app (build $N)" --notes "Install on Android: download Pitaara.apk and tap it." --latest
