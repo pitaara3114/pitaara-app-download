@@ -1,0 +1,13 @@
+name: Store check
+on:
+  push:
+    paths: ['diag/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in mk3jhp-tt.myshopify.com thepitaara.com; do
+            echo "== $h"
+            curl -s -i -X POST "https://$h/api/2026-10/graphql.json" -H 'Content-Type: application/json' -d '{"query":"{ shop { name } products(first:1){nodes{title}} }"}' | head -c 1500; echo
+          done
